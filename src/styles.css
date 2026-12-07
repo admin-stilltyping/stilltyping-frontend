@@ -662,6 +662,9 @@ select:hover { border-color: var(--ink); }
 .collide ul { margin: 0; padding-left: 21px; }
 .collide b { color: var(--ink); }
 .tag-warn { background: var(--warn-bg); color: var(--warn-text); }
+.pill-forwarded { background: var(--lav-50); color: var(--violet-deep); }
+.rule-flow .rule-media { background: var(--lav-50); color: var(--violet-deep); }
+.rule-flow { margin-bottom: 14px; }
 .pill-skipped { background: var(--tint); color: var(--muted); }
 
 .try { display: grid; gap: 8px; padding: 12px 14px; border: 1px dashed var(--line-2); border-radius: 16px; }

@@ -69,6 +69,7 @@ export const me = (overrides: Partial<Me> = {}): Me => ({
   stats: { total_sent: 42, sent_7d: 7, failed_7d: 1 },
   plan: plan(),
   safety: safety(),
+  custom_flow: null,
   ...overrides,
 });
 

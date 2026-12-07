@@ -1,4 +1,4 @@
-import type { Activity, Me, Media, RepliesWanted, Rule, RuleInput, Safety, Session, TestResult } from './types';
+import type { Activity, CustomFlow, Me, Media, RepliesWanted, Rule, RuleInput, Safety, Session, TestResult } from './types';
 
 export class ApiError extends Error {
   constructor(
@@ -51,5 +51,7 @@ export const api = {
   deleteRule: (id: string) => request<void>(`/api/rules/${id}`, { method: 'DELETE' }),
   testComment: (text: string, mediaId: string | null, source: 'comment' | 'dm' = 'comment') =>
     request<TestResult>('/api/rules/test', { method: 'POST', body: { text, media_id: mediaId, source } }),
+  setCustomFlowEnabled: (enabled: boolean) =>
+    request<CustomFlow>('/api/custom-flow', { method: 'PATCH', body: { enabled } }),
   activity: () => request<Activity[]>('/api/activity'),
 };
