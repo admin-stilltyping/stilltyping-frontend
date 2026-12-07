@@ -47,6 +47,17 @@ export interface Session {
 
 export type RepliesWanted = '3000' | '5000' | '10000' | 'more';
 
+/** A conversation run by code (another app) instead of auto-replies. While it is on,
+ * it answers every comment and DM; spam filters still run first. */
+export interface CustomFlow {
+  label: string;
+  edit_url: string | null;
+  enabled: boolean;
+  handled_7d: number;
+  failed_7d: number;
+  sent_count: number;
+}
+
 export interface Me {
   ig_user_id: string;
   analytics_id: string;
@@ -60,6 +71,8 @@ export interface Me {
   stats: Stats;
   plan: Plan;
   safety: Safety;
+  /** Set up by the stilltyping team for accounts whose conversations run as code; null otherwise. */
+  custom_flow: CustomFlow | null;
 }
 
 export interface Media {
@@ -135,9 +148,10 @@ export interface Activity {
   comment_text: string | null;
   /**
    * skipped: spam control held the reply back. hidden/deleted: moderation removed the
-   * comment (unhidden: shown again). error says why.
+   * comment (unhidden: shown again). forwarded: handed to the account's custom flow.
+   * error says why.
    */
-  status: 'sent' | 'failed' | 'skipped' | 'hidden' | 'deleted' | 'unhidden';
+  status: 'sent' | 'failed' | 'skipped' | 'hidden' | 'deleted' | 'unhidden' | 'forwarded';
   error: string | null;
   created_at: string;
 }

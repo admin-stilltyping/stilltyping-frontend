@@ -12,6 +12,7 @@ import { InviteCard, NeedMore, PlanMeter, planNotice, resetDay } from './Plan';
 import FilterForm from './FilterForm';
 import RuleForm from './RuleForm';
 import RuleList from './RuleList';
+import CustomFlowCard from './CustomFlowCard';
 import { isFilter } from '../matcher';
 
 /** The account chip in the header: one tap opens a menu whose only job is logging out. */
@@ -486,6 +487,9 @@ export default function Dashboard({ user, me, onMeChange, onLogout, onDisconnect
                   {kind === 'replies' ? 'New auto-reply' : 'New spam filter'}
                 </button>
               </div>
+              {kind === 'replies' && me.custom_flow && (
+                <CustomFlowCard flow={me.custom_flow} onChanged={refreshMe} onError={setError} />
+              )}
               {rulesLoaded && kind === 'filters' && (
                 <RuleList
                   rules={rules.filter(isFilter)}

@@ -12,6 +12,7 @@ export const STATUS: Record<Activity['status'], string> = {
   hidden: 'Hidden',
   deleted: 'Deleted',
   unhidden: 'Shown again',
+  forwarded: 'Custom flow',
 };
 const QUIET = new Set<Activity['status']>(['skipped', 'hidden', 'deleted', 'unhidden']);
 const DID: Record<Activity['source'], string> = {
